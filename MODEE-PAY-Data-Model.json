@@ -1,0 +1,31 @@
+{
+  "LogEntry": {
+    "type": "object",
+    "description": "Represents a single backend log entry extracted from backend_logs.csv",
+    "properties": {
+      "timestamp": {
+        "type": "string",
+        "format": "date-time",
+        "example": "2025-11-13T09:05:26Z",
+        "description": "Time the log entry was emitted. Original CSV format was 'YYYY-MM-DD HH:MM:SS'."
+      },
+      "severity_text": {
+        "type": "string",
+        "description": "Log severity level as written in the CSV.",
+        "enum": ["INFO", "ERROR"],
+        "example": "INFO"
+      },
+      "scope_name": {
+        "type": ["string", "null"],
+        "description": "Java class / package emitting the log. Sometimes empty in the CSV.",
+        "example": "com.progressoft.ebpp.model.paymentnotification.PaymentNotificationModel"
+      },
+      "body": {
+        "type": "string",
+        "description": "Raw log message text exactly as written in the CSV.",
+        "example": "Validating Payment Notification Response | SenderCode: ARABPSP | BillingNo: 2004884448/H0010211"
+      }
+    },
+    "required": ["timestamp", "severity_text", "body"]
+  }
+}
